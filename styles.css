@@ -1,0 +1,133 @@
+/* ================================================================
+   STYLES — Minimal dark UI that frames the canvas
+   ================================================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #1a1a2e;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #eee;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 16px;
+}
+
+h1 {
+    font-size: 22px;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, #e74c3c, #f39c12);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 12px;
+}
+
+/* --- HUD bar above the canvas --- */
+.hud {
+    width: 820px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+}
+
+.hud-left,
+.hud-right {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+}
+
+.stat {
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.stat .label {
+    color: #888;
+}
+
+.stat .value {
+    font-weight: 700;
+}
+
+.hp-bar-shell {
+    width: 120px;
+    height: 10px;
+    background: #333;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.hp-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #e74c3c, #e67e22);
+    transition: width 0.3s ease;
+    border-radius: 5px;
+}
+
+/* --- Debug toggle button --- */
+.btn-debug {
+    padding: 6px 14px;
+    font-size: 12px;
+    cursor: pointer;
+    border: 1px solid #555;
+    border-radius: 4px;
+    background: transparent;
+    color: #ccc;
+    transition: all 0.2s;
+}
+
+.btn-debug:hover {
+    border-color: #f1c40f;
+    color: #f1c40f;
+}
+
+.btn-debug.active {
+    background: #f1c40f;
+    color: #1a1a2e;
+    border-color: #f1c40f;
+    font-weight: 700;
+}
+
+/* --- Canvas --- */
+canvas {
+    display: block;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0 0 8px 8px;
+}
+
+/* --- Controls legend --- */
+.legend {
+    width: 820px;
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #666;
+}
+
+.legend kbd {
+    background: #333;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-family: inherit;
+    color: #aaa;
+}
